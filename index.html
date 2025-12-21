@@ -13,7 +13,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
+    body { 
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
       min-height: 100vh;
@@ -54,6 +54,7 @@
       { id: "commit", name: "Commitment", desc: "Small steps to big compliance", example: "You've protected email. Now secure phone." }
     ];
 
+    // API helper - uses Netlify Functions path
     const callAPI = async (policy, action = 'analyze', principles = [], customResources = '') => {
       const response = await fetch('/.netlify/functions/analyze', {
         method: 'POST',
@@ -153,6 +154,7 @@
 
       return (
         <div style={{ minHeight: '100vh', padding: '2rem', maxWidth: '950px', margin: '0 auto' }}>
+          {/* Header */}
           <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
             <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.75rem' }}>
               <div style={{ 
@@ -175,6 +177,7 @@
             </p>
           </div>
 
+          {/* Progress Steps */}
           <div style={{ display: 'flex', justifyContent: 'center', gap: '0.5rem', marginBottom: '2rem', flexWrap: 'wrap' }}>
             {['Input Policy', 'Map Regulations', 'Select Principles', 'Results'].map((label, i) => (
               <React.Fragment key={label}>
@@ -200,6 +203,7 @@
             ))}
           </div>
 
+          {/* Error Display */}
           {error && (
             <div style={{ 
               padding: '1rem 1.25rem', 
@@ -219,6 +223,7 @@
             </div>
           )}
 
+          {/* Step 1: Input Policy */}
           {step === 1 && (
             <div style={{ background: 'rgba(30, 41, 59, 0.6)', borderRadius: '1rem', padding: '2rem', border: '1px solid #334155', backdropFilter: 'blur(10px)' }}>
               <h2 style={{ color: 'white', marginBottom: '0.5rem', fontSize: '1.25rem', fontWeight: '500' }}>Enter Your Compliance Policy</h2>
@@ -282,6 +287,7 @@
                 </button>
               </div>
 
+              {/* Quick Examples */}
               <div style={{ marginTop: '1.75rem', borderTop: '1px solid #334155', paddingTop: '1.25rem' }}>
                 <p style={{ color: '#64748b', fontSize: '0.8rem', marginBottom: '0.75rem', fontWeight: '500' }}>QUICK EXAMPLES</p>
                 <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
@@ -312,6 +318,7 @@
             </div>
           )}
 
+          {/* Step 2: Mapped Regulations */}
           {step === 2 && (
             <div style={{ background: 'rgba(30, 41, 59, 0.6)', borderRadius: '1rem', padding: '2rem', border: '1px solid #334155', backdropFilter: 'blur(10px)' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'start', marginBottom: '1.5rem' }}>
@@ -345,7 +352,7 @@
                         <h3 style={{ color: 'white', margin: '0.25rem 0', fontSize: '1.05rem', fontWeight: '500' }}>{reg.name}</h3>
                         <p style={{ color: '#64748b', fontSize: '0.8rem', margin: 0, fontFamily: 'monospace' }}>{reg.cfr}</p>
                       </div>
-                      
+                      <a
                         href={reg.url}
                         target="_blank"
                         rel="noopener noreferrer"
@@ -397,6 +404,7 @@
             </div>
           )}
 
+          {/* Step 3: Behavioral Principles */}
           {step === 3 && (
             <div style={{ background: 'rgba(30, 41, 59, 0.6)', borderRadius: '1rem', padding: '2rem', border: '1px solid #334155', backdropFilter: 'blur(10px)' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'start', marginBottom: '1.5rem' }}>
@@ -433,6 +441,7 @@
                 ))}
               </div>
 
+              {/* Custom Resources */}
               <div style={{ marginTop: '1.75rem', paddingTop: '1.25rem', borderTop: '1px solid #334155' }}>
                 <h3 style={{ color: 'white', fontSize: '1rem', marginBottom: '0.5rem', fontWeight: '500' }}>
                   Additional Behavioral Design Resources
@@ -510,6 +519,7 @@
             </div>
           )}
 
+          {/* Step 4: Results */}
           {step === 4 && (
             <div style={{ background: 'rgba(30, 41, 59, 0.6)', borderRadius: '1rem', padding: '2rem', border: '1px solid #334155', backdropFilter: 'blur(10px)' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'start', marginBottom: '1.5rem' }}>
@@ -574,11 +584,12 @@
                 ))}
               </div>
 
+              {/* Regulation References */}
               <div style={{ marginTop: '1.75rem', padding: '1.25rem', background: '#0f172a', borderRadius: '0.75rem', border: '1px solid #334155' }}>
                 <h3 style={{ color: 'white', fontSize: '1rem', marginBottom: '1rem', fontWeight: '500' }}>Official Regulation References</h3>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '0.5rem' }}>
                   {matchedRegs.map(reg => (
-                    
+                    <a
                       key={reg.id}
                       href={reg.url}
                       target="_blank"
@@ -602,6 +613,7 @@
                 </div>
               </div>
 
+              {/* Action Buttons */}
               <div style={{ display: 'flex', gap: '1rem', marginTop: '1.5rem' }}>
                 <button
                   onClick={resetApp}
@@ -641,6 +653,7 @@
             </div>
           )}
 
+          {/* Footer */}
           <p style={{ textAlign: 'center', color: '#475569', fontSize: '0.8rem', marginTop: '2.5rem' }}>
             Links connect to official FTC.gov and FDA.gov resources. Always consult legal counsel for compliance decisions.
           </p>
@@ -648,6 +661,7 @@
       );
     }
 
+    // Add spinner animation
     const style = document.createElement('style');
     style.textContent = `@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }`;
     document.head.appendChild(style);
